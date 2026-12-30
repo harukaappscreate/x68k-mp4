@@ -1,0 +1,8 @@
+# The video and the page are the same bytes: git must not change line ends in them
+deeper.html binary
+tools/record.html binary
+*.mp4 binary
+*.png binary
+*.gif binary
+*.jpg binary
+*.wasm binary

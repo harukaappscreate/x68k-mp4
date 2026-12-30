@@ -1,0 +1,26 @@
+{
+ "bytes": 14176361,
+ "htmlBytes": 1769988,
+ "crf": 33,
+ "preset": "fast",
+ "audioBitrate": "160k",
+ "charsetAt": 40,
+ "boxes": [
+  [
+   "ftyp",
+   32
+  ],
+  [
+   "free",
+   1769996
+  ],
+  [
+   "moov",
+   221688
+  ],
+  [
+   "mdat",
+   12184645
+  ]
+ ]
+}

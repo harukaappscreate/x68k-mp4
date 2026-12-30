@@ -1,0 +1,10 @@
+.DS_Store
+target/
+__pycache__/
+node_modules/
+*.xdf
+out/state.bin
+out/video.mp4
+out/plain.mp4
+out/audio.pcm
+out/checkpoints.bin

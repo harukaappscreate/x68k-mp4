@@ -1,0 +1,69 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DEEPER — a video you can take over / 途中から遊べる動画</title>
+<style>
+/* The MP4 bytes before this HTML become stray text nodes in <body>.
+   font-size:0 on body hides them; #app restores normal text. */
+body{font-size:0;line-height:0;color:transparent;background:#111;margin:0;
+ font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+#app{font-size:15px;line-height:1.5;color:#eee;max-width:820px;margin:0 auto;padding:10px}
+#cv{display:block;width:100%;max-width:calc(100vh - 230px);min-width:256px;margin:0 auto;height:auto;background:#000;image-rendering:pixelated;
+ touch-action:none;cursor:pointer;border:1px solid #444;box-sizing:border-box}
+#msg{min-height:1.5em;margin:8px 0 2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+button{font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid #666;
+ background:#222;color:#eee;cursor:pointer}
+button:active{background:#444}
+button:disabled{opacity:.45;cursor:default}
+#seek{flex:1;min-width:140px}
+#time{font-variant-numeric:tabular-nums;color:#ccc}
+.help{color:#bbb;font-size:13px}
+#pad{display:none;justify-content:space-between;align-items:center;margin:10px 0;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#pad.show{display:flex}
+@media (pointer:coarse){#pad{display:flex}}
+.dpad{display:grid;grid-template-columns:56px 56px 56px;grid-template-rows:56px 56px 56px;gap:4px}
+.dpad button,.ab button{padding:0;font-size:20px;touch-action:none}
+.ab{display:flex;gap:10px;align-items:center}
+.ab button{width:64px;height:64px;border-radius:50%}
+</style>
+<div id="app">
+<canvas id="cv" width="256" height="256"></canvas>
+<p id="msg">Loading… / 読み込み中…</p>
+<div class="row">
+<button id="btnPlay" type="button">▶ Play / 再生</button>
+<button id="btnSound" type="button">🔊 Sound on / 音あり</button>
+<button id="btnPad" type="button">🎮 Touch pad / タッチボタン</button>
+</div>
+<div class="row">
+<input id="seek" type="range" min="0" max="5400" step="1" value="0" aria-label="time / 時間">
+<span id="time">0:00 / 0:00</span>
+</div>
+<div class="row">
+<button id="btnAgain" type="button" disabled>↺ 交代した所からもう一度 / Again from where you took over</button>
+<button id="btnWatch" type="button" disabled>▶ 動画の続きを見る / Back to the video</button>
+<button id="btnStart" type="button">⏮ 最初から / From the start</button>
+</div>
+<div id="pad">
+<div class="dpad">
+<span></span><button type="button" data-joy="1" aria-label="up">↑</button><span></span>
+<button type="button" data-joy="4" aria-label="left">←</button><span></span><button type="button" data-joy="8" aria-label="right">→</button>
+<span></span><button type="button" data-joy="2" aria-label="down">↓</button><span></span>
+</div>
+<div class="ab">
+<button type="button" data-joy="64" aria-label="B">B</button>
+<button type="button" data-joy="32" aria-label="A">A</button>
+</div>
+</div>
+<p class="help">This file is a video. Rename it to <b>.html</b> and open it in a browser:
+the X68000 inside performs the same play again. Press a game key (arrows, Z, X,
+Space), a gamepad button or the touch pad at any moment — playing or paused —
+and the play becomes yours from that instant. Nothing is sent anywhere;
+everything runs inside this file. Unofficial; not connected with Sharp.
+No warranty.</p>
+<p class="help">このファイルは動画です。名前を <b>.html</b> に変えてブラウザで開くと、
+中のX68000が同じプレイをその場で演じます。再生中でも一時停止中でも、
+ゲームのキー（矢印、Z、X、スペース）やゲームパッド、タッチボタンを押した
+瞬間から、あなたの続きになります。外へは何も送信しません。すべてこの
+ファイルの中で動きます。非公式。シャープとは関係ありません。無保証です。</p>
+</div>
